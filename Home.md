@@ -9,7 +9,7 @@ Vous trouverez sur cette page wiki, la documentation des deux applications qui o
 
 # Applications
 
-Les deux applications ont été réalisées sous Unity.
+Les deux applications ont été réalisées sous Unity 2018.4.2 (🛑 Il est fortement conseillé de conserver cette version)
 
 ## ScannerObject
 
