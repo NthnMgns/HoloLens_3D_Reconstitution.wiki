@@ -38,12 +38,27 @@
 
 ### Récupérer le flux de profondeur : 
 
+Afin de récupérer le flux de profondeur, le casque a été activé en [mode Research](https://docs.microsoft.com/en-us/windows/mixed-reality/research-mode). Pour se faire, on utilise dans le script SensorViewControl l'API de Microsoft pour programmer des applications UWP. On utilise notamment l'interface [_windows.media.capture.frames_](https://docs.microsoft.com/en-us/uwp/api/windows.media.capture.frames) qui permet d'obtenir et d'analyser chaque frame.
+Le script est commenté afin de comprendre la démarche.
 
 ### Projection d'un pixel dans le référentiel du monde : 
+
+Une fois le flux de profondeur obtenu, il faut ensuite le traiter. Pour chaque coordonnées (i,j) des pixels de l'image, il faut réaliser une transformation pour obtenir le point (x, y, z) correspondant à ce pixel dans le référentiel de la caméra. Il s'agit sur le schéma de la projection _CameraProjectionTransform_.
+Une fois ce point calculé, il faut effectuer un changement de référentiel pour obtenir le point dans le référentiel du monde (autrement dit dans celui de l'application). Il s'agit des deux transformations _CameraViewTransform_ et _Transform from SpatialCoordinateSystem_.
 
 ![proj](https://user-images.githubusercontent.com/13748721/46889136-8e31d400-ce17-11e8-8df6-b60f4c13d52a.png)
 
 ### Obtention des différentes matrices de transformations 
+
+Mathématiquement, un changement de référentiel peut se modéliser par une [matrice de transformation](https://en.wikipedia.org/wiki/Transformation_matrix). On va donc chercher à construire les différentes matrices qui nous permettront de projeter correctement les pixels en points dans le référentiel du monde. 
+
+Certaines données nécessaires pour construire ces matrices sont fournies indirectement via l'HoloLens. En effet, ces données sont enregistrés dans la mémoire de l'appareil qui nous est ensuite permis d'obtenir grâce à ce qu'on appelle des GUID (https://fr.wikipedia.org/wiki/Globally_Unique_Identifier). Tous les GUID disponibles pour une image enregistrée par l'HoloLens sont répertoriés dans l'objet _MediaFrameReference_ d'une frame via sa méthode _Properties_.
+
+_Transform from SpatialCoordinateSystem_ : Pour l'obtenir, on capture le référentiel d'origine via une fonction Unity (voir script). Il se caractérise par un objet [_Spatial Coordinate System_](https://docs.microsoft.com/en-us/uwp/api/windows.perception.spatial.spatialcoordinatesystem). On capture ensuite le référentiel à l'instant t du casque via un GUID qui nous renvoie le _Spatial Coordines System_ correspondant. Via la méthode _TryGetTransformTo(SpatialCoordinateSystem)_ on obtient alors la matrice de transformation entre les deux référentiels.
+
+_CameraViewTransform_ : Celle ci est obtenu presque directement par un GUID. Le GUID en question nous retourne un tableau de Bytes qu'il faut convertir en matrice 4x4.
+
+_CameraProjectionTransform_ : Elle a été la plus technique et difficile à obtenir (voir compte rendu hebdomadaires pour retrouver la démarche). En effet, elle n'est pas accessible directement ou indirectement en C#. Néanmoins en C++, la méthode _MapImagePointToWorldUnit_ de la classe _CameraInstinct_ présente dans [HoloLensForCV](https://github.com/microsoft/HoloLensForCV/tree/master/Shared/HoloLensForCV) joue le même rôle et transforme les pixels en points.
 
 ### SensorStreamViewer, pourquoi ? 
 
