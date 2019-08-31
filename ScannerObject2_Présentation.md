@@ -20,3 +20,7 @@ Ce script permet dans un premier temps de récupérer le flux de la caméra de p
 Dans un second temps, le script reconnait les gestes de main (AirTap) et à chaque tap, il enregistre une image de la caméra de profondeur puis projette chaque pixel de cette image dans le référentiel d'origine (celui du monde où se trouve l'HoloLens) :
 
 ![ele](https://github.com/NthnMgns/HoloLens_3D_Reconstitution/blob/master/ImageDoc/ImageProjEle.png)
+
+### Critique 
+
+La projection des pixels dans le monde réel n'est malheureusement pas encore fonctionnelle, il existe un décalage entre les projections des différentes images que l'on capture. (voir compte rendu)
