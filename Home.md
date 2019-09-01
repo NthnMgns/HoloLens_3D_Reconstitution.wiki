@@ -18,7 +18,7 @@ Fonctionnelle pour des objets de plusieurs dizaines de centimètre avec une pré
 
 ## ScannerObject2
 
-Application UWP (_Universal Windows Platform_) non fonctionnelle utilisant l'[API Microsoft] (https://docs.microsoft.com/en-us/windows/uwp) pour construire un nuage de point. Elle utilise directement les données du flux de la caméra de profondeur, ainsi que les données de position et d'orientation du casque. 
+Application UWP (_Universal Windows Platform_) non fonctionnelle utilisant l'[API Microsoft](https://docs.microsoft.com/en-us/windows/uwp) pour construire un nuage de point. Elle utilise directement les données du flux de la caméra de profondeur, ainsi que les données de position et d'orientation du casque. 
 
 ## SensorStreamViewer.zip
 
